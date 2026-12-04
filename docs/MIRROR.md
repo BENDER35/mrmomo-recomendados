@@ -16,8 +16,18 @@ Se usan dos automatizaciones independientes, una en cada plataforma:
 
 | Dirección | Disparador | Automatización | Secreto |
 | --- | --- | --- | --- |
-| GitHub → GitLab | `push` a `main` o etiqueta `v*` | `.github/workflows/mirror.yml` | `GITLAB_TOKEN` en GitHub Actions |
-| GitLab → GitHub | `push` a `main` o etiqueta | `.gitlab-ci.yml` | `GITHUB_TOKEN` en variables CI/CD de GitLab |
+| GitHub → GitLab | `push` a `main`, etiqueta `v*` o **cada 5 min** | `.github/workflows/mirror.yml` | `GITLAB_TOKEN` en GitHub Actions |
+| GitLab → GitHub | `push` a `main`, etiqueta o **cada 5 min** | `.gitlab-ci.yml` | `GITHUB_TOKEN` en variables CI/CD de GitLab |
+
+Cada dirección tiene además un **respaldo programado**: si una plataforma pierde
+un evento o sufre una incidencia, la siguiente ejecución periódica vuelve a
+intentar el empuje. Los dos horarios son independientes y no compiten porque el
+empuje de un SHA que ya existe no cambia la referencia.
+
+- Respaldo GitHub: cláusula `schedule` con `cron: '*/5 * * * *'` en
+  `.github/workflows/mirror.yml`.
+- Respaldo GitLab: *pipeline schedule* id `4601807`, `*/5 * * * *`, rama
+  `main`.
 
 Ambas empujan **el mismo commit** (mismo SHA). Cuando GitLab recibe un commit
 que ya existe en GitHub, el empuje de vuelta no cambia la referencia y no

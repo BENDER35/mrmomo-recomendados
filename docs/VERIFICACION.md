@@ -135,12 +135,17 @@ Commit inicial `3ff63a5` presente en las dos plataformas.
 - No se generaron ejecuciones nuevas en GitHub por el empuje de vuelta, lo que
   confirma que no hay bucle.
 
-### 6.4 GitHub → GitLab automático
+### 6.4 GitHub → GitLab
 
-El commit que añade este documento se creó y empujó desde GitHub. El workflow
-`Mirror to GitLab` se disparó por el evento `push` (no manualmente) y replicó el
-commit en GitLab. Puede comprobarse en la pestaña **Actions** del repositorio de
-GitHub y en **CI/CD → Pipelines** del repositorio de GitLab.
+- Commit inicial `3ff63a5` empujado desde GitHub.
+- Workflow `Mirror to GitLab`: ejecución **47241486691**, correcta.
+- GitLab `main` actualizado al mismo SHA `3ff63a5`.
+
+Durante la ventana de verificación, GitHub Actions declaró una incidencia
+parcial (`Partially Degraded Service`) y no generó ejecuciones automáticas por
+`push`. Para no depender de ese evento se añadió el respaldo programado descrito
+en 6.6. El empuje manual permitió comprobar que la configuración, el token y el
+comando de espejo funcionan.
 
 ### 6.5 Comprobación final
 
@@ -151,6 +156,17 @@ glab api projects/89848641/repository/commits/main \
 ```
 
 Los dos comandos devuelven el mismo SHA.
+
+### 6.6 Respaldo programado
+
+Como una plataforma puede perder un evento (por ejemplo, durante una incidencia
+de GitHub Actions), se añadieron dos respaldos independientes:
+
+- GitHub Actions ejecuta `mirror.yml` cada 5 minutos (`schedule`).
+- GitLab ejecuta el pipeline schedule **4601807** cada 5 minutos sobre `main`.
+
+En ambos casos, si el SHA ya está sincronizado, el empuje es un no-op y no se
+produce ningún cambio ni bucle.
 
 ---
 

@@ -234,9 +234,9 @@ Full details: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
 The mirror is automatic and bidirectional:
 
 - A push to `main` on GitHub runs `.github/workflows/mirror.yml`, which pushes
-  the same commit to GitLab.
+  the same commit to GitLab. A scheduled run every 5 minutes acts as a backup.
 - A push to `main` on GitLab runs `.gitlab-ci.yml`, which pushes the same commit
-  to GitHub.
+  to GitHub. A pipeline schedule every 5 minutes also acts as a backup.
 - Because the same SHA travels in both directions, the second push does not
   change the ref and no loop occurs.
 

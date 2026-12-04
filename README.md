@@ -236,9 +236,11 @@ Detalle completo: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
 El espejo es automático y bidireccional:
 
 - Un *push* a `main` en GitHub lanza `.github/workflows/mirror.yml`, que empuja
-  el mismo commit a GitLab.
+  el mismo commit a GitLab. Además hay una ejecución programada cada 5 minutos
+  como respaldo.
 - Un *push* a `main` en GitLab lanza `.gitlab-ci.yml`, que empuja el mismo
-  commit a GitHub.
+  commit a GitHub. También hay un *pipeline schedule* cada 5 minutos como
+  respaldo.
 - Al viajar el mismo SHA en ambos sentidos, el segundo empuje no cambia la
   referencia y no se produce un bucle.
 

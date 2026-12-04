@@ -236,9 +236,11 @@ Detalle completu: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
 L'espeyu ye automáticu y bidireccional:
 
 - Un *push* a `main` en GitHub llanza `.github/workflows/mirror.yml`, qu'emburria
-  el mesmu commit a GitLab.
+  el mesmu commit a GitLab. Amás hai una execución programada cada 5 minutos
+  como respaldu.
 - Un *push* a `main` en GitLab llanza `.gitlab-ci.yml`, qu'emburria el mesmu
-  commit a GitHub.
+  commit a GitHub. Tamién hai un *pipeline schedule* cada 5 minutos como
+  respaldu.
 - Como'l mesmu SHA viaxa nos dos sentíos, el segundu emburrie nun camuda la
   referencia y nun se produz un bucle.
 
