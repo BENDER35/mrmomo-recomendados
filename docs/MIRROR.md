@@ -136,6 +136,11 @@ gh api repos/BENDER35/mrmomo-recomendados/commits/main --jq .sha
 
 Resultado esperado: los dos SHA coinciden.
 
+> **Verificado el 2026-12-04:** este apartado se actualizó con un commit creado
+> directamente en GitLab. La pipeline `#3151399312` lo replicó en GitHub y los
+> dos `main` quedaron con el mismo SHA. El detalle está en
+> [`VERIFICACION.md`](VERIFICACION.md).
+
 ### 4.3 Comprobación de bucle
 
 Después de ambos empujes:
