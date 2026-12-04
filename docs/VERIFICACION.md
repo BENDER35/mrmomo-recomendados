@@ -146,7 +146,7 @@ Commit inicial `3ff63a5` presente en las dos plataformas.
 
 Durante la ventana de verificación, GitHub Actions declaró una incidencia
 parcial (`Partially Degraded Service`) y retrasó algunos eventos. Por eso se
-añadió el respaldo programado descrito en 6.6. Una vez que GitHub procesó la
+añadió el latido bidireccional descrito en 6.6. Una vez que GitHub procesó la
 cola, el `push` de `30ddf01` disparó el workflow sin intervención manual y el
 espejo quedó sincronizado.
 
@@ -192,6 +192,17 @@ Para comprobar la recuperación se siguió este procedimiento:
 5. Se volvió a activar el workflow de GitHub.
 
 Resultado: recuperación correcta y sin bucles.
+
+Evidencia concreta:
+
+- Commit creado solo en GitHub: `c552ec8`.
+- GitLab se quedó en `cb2c435`.
+- *Pipeline schedule* **3151660311**, correcta. El log muestra:
+  `GitHub esta por delante: actualizando GitLab por fast-forward` y
+  `Updating cb2c435..c552ec8`.
+- Tras la ejecución, `main` era `c552ec8` en las dos plataformas.
+- El empuje interno a GitLab generó la pipeline **3151661505**, que quedó
+  `skipped` por `-o ci.skip`, sin bucles.
 
 ---
 
