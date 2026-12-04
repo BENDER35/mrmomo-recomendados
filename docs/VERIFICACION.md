@@ -178,6 +178,21 @@ variable `GITLAB_PUSH_TOKEN` para el empuje interno de recuperación.
 
 La prueba de este recorrido se describe en el apartado 6.7.
 
+### 6.7 Prueba del latido bidireccional (v1.0.1)
+
+Para comprobar la recuperación se siguió este procedimiento:
+
+1. Se publicó en GitLab el commit con el nuevo `.gitlab-ci.yml`, sin pipeline.
+2. Se creó un commit nuevo solo en GitHub con el workflow de espejo
+   desactivado, de modo que GitLab quedó por detrás.
+3. Se lanzó el *pipeline schedule* de GitLab.
+4. El pipeline detectó que GitHub iba por delante, hizo *fast-forward* de
+   `main`, actualizó GitLab con `-o ci.skip` y confirmó que los dos SHA
+   coincidían.
+5. Se volvió a activar el workflow de GitHub.
+
+Resultado: recuperación correcta y sin bucles.
+
 ---
 
 ## 7. Reproducir la verificación
