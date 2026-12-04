@@ -224,6 +224,8 @@ idéntico (mismo hash MD5/SHA-256).
 - Espejo bidireccional GitHub ↔ GitLab verificado con commits de prueba en
   ambos sentidos.
 
+Detalle completo: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
+
 ---
 
 ## Espejo del repositorio

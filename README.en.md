@@ -222,6 +222,8 @@ an identical CSV (same MD5/SHA-256 hash).
 - Bidirectional GitHub ↔ GitLab mirror verified with test commits in both
   directions.
 
+Full details: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
+
 ---
 
 ## Repository mirror

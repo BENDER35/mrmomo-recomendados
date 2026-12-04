@@ -224,6 +224,8 @@ idénticu (mesmu hash MD5/SHA-256).
 - Espeyu bidireccional GitHub ↔ GitLab verificáu con commits de prueba nos dos
   sentíos.
 
+Detalle completu: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
+
 ---
 
 ## Espeyu del repositoriu
