@@ -1,0 +1,8 @@
+title: Mr. Momo — Guías didácticas
+description: Guías didácticas para el proyecto de recomendaciones de libros de mrmomo.es
+baseurl: /mrmomo-recomendados
+url: https://bender35.github.io
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge

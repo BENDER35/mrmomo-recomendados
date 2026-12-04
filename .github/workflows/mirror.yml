@@ -4,11 +4,6 @@ on:
   push:
     branches: [main]
     tags: ['v*']
-  schedule:
-    # Respaldo automático: si GitHub pierde un evento push (incidencia,
-    # límite de la plataforma, etc.), el espejo se recupera en la siguiente
-    # ejecución programada.
-    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:

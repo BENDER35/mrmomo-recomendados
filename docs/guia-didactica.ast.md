@@ -1,4 +1,4 @@
-# Guía didáutica — Recomendaciones lliteraries con datos
+# Guía didáctica — Recomendaciones lliteraries con datos
 
 **Proyeutu:** Mr. Momo — Recomendaos por tipu de llibru
 **Ferramienta:** `MrmomoRecomendados` (.NET 10, Windows/Linux)
@@ -61,7 +61,7 @@ Al terminar l'actividá, l'alumnáu será capaz de:
 ## 4. Materiales
 
 - Ordenador con Windows o Linux.
-- ZIP de la release `mrmomo-recomendados-1.0.0.zip`.
+- ZIP de la release `mrmomo-recomendados-1.0.1.zip`.
 - Fueya de cálculu (Excel, LibreOffice Calc o Google Sheets).
 - Proyeutor o pizarra dixital.
 - Copia impresa d'esta guía y de la rúbrica d'evaluación.
@@ -117,7 +117,7 @@ Al terminar l'actividá, l'alumnáu será capaz de:
 #### Windows
 
 ```bat
-cd ruta\a\mrmomo-recomendados-1.0.0\windows-x64
+cd ruta\a\mrmomo-recomendados-1.0.1\windows-x64
 MrmomoRecomendados.exe --per-type 5 --output recomendaos.csv
 ```
 
@@ -126,7 +126,7 @@ Tamién se pue facer doble clic en `run-windows.bat`.
 #### Linux
 
 ```bash
-cd ruta/a/mrmomo-recomendados-1.0.0/linux-x64
+cd ruta/a/mrmomo-recomendados-1.0.1/linux-x64
 chmod +x MrmomoRecomendados
 ./MrmomoRecomendados --per-type 5 --output recomendaos.csv
 ```

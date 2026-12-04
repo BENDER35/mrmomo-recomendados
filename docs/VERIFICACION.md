@@ -3,7 +3,7 @@
 Fecha de la verificación: **2026-12-04**.
 
 Este documento recoge las pruebas realizadas antes de publicar la versión
-`1.0.0`. No contiene tokens ni credenciales.
+`1.0.1`. No contiene tokens ni credenciales.
 
 ---
 
@@ -160,16 +160,23 @@ glab api projects/89848641/repository/commits/main \
 
 Los dos comandos devuelven el mismo SHA.
 
-### 6.6 Respaldo programado
+### 6.6 Latido programado (v1.0.1)
 
-Como una plataforma puede perder un evento (por ejemplo, durante una incidencia
-de GitHub Actions), se añadieron dos respaldos independientes:
+GitHub no ejecutó el `schedule` de `mirror.yml` en la ventana de verificación.
+Para no depender de él, en la versión `1.0.1` el *pipeline schedule* de GitLab
+(**4601807**, cada 5 minutos sobre `main`) pasó a ser un latido bidireccional:
 
-- GitHub Actions ejecuta `mirror.yml` cada 5 minutos (`schedule`).
-- GitLab ejecuta el pipeline schedule **4601807** cada 5 minutos sobre `main`.
+1. Trae `main` y las etiquetas de GitHub.
+2. Si GitHub va por delante, hace *fast-forward* y actualiza GitLab con
+   `-o ci.skip`.
+3. Si GitLab va por delante, empuja a GitHub.
+4. Si hay divergencia, falla sin forzar la historia.
+5. Si ya coinciden, los empujes son no-ops y no se produce ningún bucle.
 
-En ambos casos, si el SHA ya está sincronizado, el empuje es un no-op y no se
-produce ningún cambio ni bucle.
+Se retiró el `schedule` de `.github/workflows/mirror.yml` y se añadió la
+variable `GITLAB_PUSH_TOKEN` para el empuje interno de recuperación.
+
+La prueba de este recorrido se describe en el apartado 6.7.
 
 ---
 
@@ -191,10 +198,10 @@ glab api projects/89848641/repository/commits/main \
 
 ## 8. Artefacto de release
 
-El ZIP se genera con `scripts/build-release.sh 1.0.0` y contiene:
+El ZIP se genera con `scripts/build-release.sh 1.0.1` y contiene:
 
 ```text
-mrmomo-recomendados-1.0.0/
+mrmomo-recomendados-1.0.1/
 ├── windows-x64/
 │   ├── MrmomoRecomendados.exe
 │   └── run-windows.bat
@@ -220,12 +227,12 @@ mrmomo-recomendados-1.0.0/
 Comprobación tras extraer:
 
 ```bash
-cd mrmomo-recomendados-1.0.0
+cd mrmomo-recomendados-1.0.1
 sha256sum -c SHA256SUMS.txt
 ```
 
 El hash del propio ZIP se publica junto al archivo en la release de GitHub, como
-`mrmomo-recomendados-1.0.0.zip.sha256`.
+`mrmomo-recomendados-1.0.1.zip.sha256`.
 
 ---
 

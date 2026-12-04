@@ -61,7 +61,7 @@ Al terminar la actividad, el alumnado será capaz de:
 ## 4. Materiales
 
 - Ordenador con Windows o Linux.
-- ZIP de la release `mrmomo-recomendados-1.0.0.zip`.
+- ZIP de la release `mrmomo-recomendados-1.0.1.zip`.
 - Hoja de cálculo (Excel, LibreOffice Calc o Google Sheets).
 - Proyector o pizarra digital.
 - Copia impresa de esta guía y de la rúbrica de evaluación.
@@ -117,7 +117,7 @@ Al terminar la actividad, el alumnado será capaz de:
 #### Windows
 
 ```bat
-cd ruta\a\mrmomo-recomendados-1.0.0\windows-x64
+cd ruta\a\mrmomo-recomendados-1.0.1\windows-x64
 MrmomoRecomendados.exe --per-type 5 --output recomendados.csv
 ```
 
@@ -126,7 +126,7 @@ También se puede hacer doble clic en `run-windows.bat`.
 #### Linux
 
 ```bash
-cd ruta/a/mrmomo-recomendados-1.0.0/linux-x64
+cd ruta/a/mrmomo-recomendados-1.0.1/linux-x64
 chmod +x MrmomoRecomendados
 ./MrmomoRecomendados --per-type 5 --output recomendados.csv
 ```

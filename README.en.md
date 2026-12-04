@@ -39,8 +39,8 @@ MrmomoRecomendados.exe
 ### Linux (x64)
 
 ```bash
-unzip mrmomo-recomendados-1.0.0.zip
-cd mrmomo-recomendados-1.0.0/linux-x64
+unzip mrmomo-recomendados-1.0.1.zip
+cd mrmomo-recomendados-1.0.1/linux-x64
 chmod +x MrmomoRecomendados
 ./MrmomoRecomendados
 ```
@@ -203,7 +203,7 @@ dotnet publish src/MrmomoRecomendados/MrmomoRecomendados.csproj \
   -p:PublishSingleFile=true -o dist/win-x64
 
 # Release ZIP with binaries, docs and SHA-256 checksums
-./scripts/build-release.sh 1.0.0
+./scripts/build-release.sh 1.0.1
 ```
 
 Both executables have been tested against the same live catalogue and produce
@@ -234,9 +234,12 @@ Full details: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
 The mirror is automatic and bidirectional:
 
 - A push to `main` on GitHub runs `.github/workflows/mirror.yml`, which pushes
-  the same commit to GitLab. A scheduled run every 5 minutes acts as a backup.
+  the same commit to GitLab.
 - A push to `main` on GitLab runs `.gitlab-ci.yml`, which pushes the same commit
-  to GitHub. A pipeline schedule every 5 minutes also acts as a backup.
+  to GitHub.
+- The GitLab pipeline schedule (every 5 minutes) acts as a safety heartbeat: it
+  compares both platforms and fast-forwards any commit that exists only on
+  GitHub.
 - Because the same SHA travels in both directions, the second push does not
   change the ref and no loop occurs.
 
@@ -262,9 +265,11 @@ Configuration and verification details are in
 
 ## Didactic guide
 
+Web version: <https://bender35.github.io/mrmomo-recomendados/>
+
 - [Guía didáctica en español](docs/guia-didactica.es.md)
 - [Didactic guide in English](docs/didactic-guide.en.md)
-- [Guía didáutica n'Asturianu](docs/guia-didactica.ast.md)
+- [Guía didáctica n'Asturianu](docs/guia-didactica.ast.md)
 
 ---
 

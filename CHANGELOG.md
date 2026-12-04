@@ -2,6 +2,23 @@
 
 Todas las versiones relevantes de este proyecto.
 
+## [1.0.1] — 2026-12-04
+
+### Añadido
+
+- Página de GitHub Pages con las guías didácticas en español, inglés y bable.
+- Reconciliación bidireccional en el *pipeline schedule* de GitLab: recupera
+  por *fast-forward* los commits que solo estén en GitHub y los replica de
+  vuelta.
+
+### Cambiado
+
+- El espejo ya no depende del cron de GitHub Actions, que no se ejecutó en la
+  ventana de verificación. El latido de GitLab cada 5 minutos cubre las dos
+  direcciones.
+- Nueva variable `GITLAB_PUSH_TOKEN` para el empuje interno de recuperación.
+- Correcciones menores de documentación y erratas.
+
 ## [1.0.0] — 2026-12-04
 
 ### Añadido

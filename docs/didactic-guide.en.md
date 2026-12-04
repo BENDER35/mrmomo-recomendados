@@ -58,7 +58,7 @@ By the end of the activity, students will be able to:
 ## 4. Materials
 
 - Windows or Linux computer.
-- Release ZIP `mrmomo-recomendados-1.0.0.zip`.
+- Release ZIP `mrmomo-recomendados-1.0.1.zip`.
 - Spreadsheet (Excel, LibreOffice Calc or Google Sheets).
 - Projector or interactive whiteboard.
 - Printed copy of this guide and the assessment rubric.
@@ -114,7 +114,7 @@ By the end of the activity, students will be able to:
 #### Windows
 
 ```bat
-cd path\to\mrmomo-recomendados-1.0.0\windows-x64
+cd path\to\mrmomo-recomendados-1.0.1\windows-x64
 MrmomoRecomendados.exe --per-type 5 --output recommended.csv
 ```
 
@@ -123,7 +123,7 @@ You can also double-click `run-windows.bat`.
 #### Linux
 
 ```bash
-cd path/to/mrmomo-recomendados-1.0.0/linux-x64
+cd path/to/mrmomo-recomendados-1.0.1/linux-x64
 chmod +x MrmomoRecomendados
 ./MrmomoRecomendados --per-type 5 --output recommended.csv
 ```

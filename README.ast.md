@@ -40,8 +40,8 @@ Crearáse `recomendados_mrmomo.csv` nesa carpeta.
 ### Linux (x64)
 
 ```bash
-unzip mrmomo-recomendados-1.0.0.zip
-cd mrmomo-recomendados-1.0.0/linux-x64
+unzip mrmomo-recomendados-1.0.1.zip
+cd mrmomo-recomendados-1.0.1/linux-x64
 chmod +x MrmomoRecomendados
 ./MrmomoRecomendados
 ```
@@ -205,7 +205,7 @@ dotnet publish src/MrmomoRecomendados/MrmomoRecomendados.csproj \
   -p:PublishSingleFile=true -o dist/win-x64
 
 # ZIP de release con binarios, documentación y sumes SHA-256
-./scripts/build-release.sh 1.0.0
+./scripts/build-release.sh 1.0.1
 ```
 
 Los dos executables probáronse col mesmu catálogu real y xeneren un CSV
@@ -236,11 +236,12 @@ Detalle completu: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
 L'espeyu ye automáticu y bidireccional:
 
 - Un *push* a `main` en GitHub llanza `.github/workflows/mirror.yml`, qu'emburria
-  el mesmu commit a GitLab. Amás hai una execución programada cada 5 minutos
-  como respaldu.
+  el mesmu commit a GitLab.
 - Un *push* a `main` en GitLab llanza `.gitlab-ci.yml`, qu'emburria el mesmu
-  commit a GitHub. Tamién hai un *pipeline schedule* cada 5 minutos como
-  respaldu.
+  commit a GitHub.
+- El *pipeline schedule* de GitLab (cada 5 minutos) fai de llatíu de seguridá:
+  compara les dos plataformes y recupera por *fast-forward* cualquier commit que
+  solo tea en GitHub.
 - Como'l mesmu SHA viaxa nos dos sentíos, el segundu emburrie nun camuda la
   referencia y nun se produz un bucle.
 
@@ -264,11 +265,13 @@ Los detalles de configuración y verificación tán en
 
 ---
 
-## Guía didáutica
+## Guía didáctica
+
+Versión web: <https://bender35.github.io/mrmomo-recomendados/>
 
 - [Guía didáctica en español](docs/guia-didactica.es.md)
 - [Didactic guide in English](docs/didactic-guide.en.md)
-- [Guía didáutica n'Asturianu](docs/guia-didactica.ast.md)
+- [Guía didáctica n'Asturianu](docs/guia-didactica.ast.md)
 
 ---
 

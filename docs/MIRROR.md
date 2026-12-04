@@ -12,26 +12,28 @@ repositorio. No contiene ningún token real.
 
 ## 1. Diseño
 
-Se usan dos automatizaciones independientes, una en cada plataforma:
+Se usan dos automatizaciones, una en cada plataforma, más un latido periódico
+en GitLab:
 
-| Dirección | Disparador | Automatización | Secreto |
+| Dirección | Disparador | Automatización | Secretos |
 | --- | --- | --- | --- |
-| GitHub → GitLab | `push` a `main`, etiqueta `v*` o **cada 5 min** | `.github/workflows/mirror.yml` | `GITLAB_TOKEN` en GitHub Actions |
-| GitLab → GitHub | `push` a `main`, etiqueta o **cada 5 min** | `.gitlab-ci.yml` | `GITHUB_TOKEN` en variables CI/CD de GitLab |
+| GitHub → GitLab | `push` a `main` o etiqueta `v*` | `.github/workflows/mirror.yml` | `GITLAB_TOKEN` en GitHub Actions |
+| GitLab → GitHub | `push` a `main` o etiqueta | `.gitlab-ci.yml` | `GITHUB_TOKEN` en variables CI/CD de GitLab |
+| Reconciliación bidireccional | **cada 5 min** | `.gitlab-ci.yml` (pipeline schedule `4601807`) | `GITHUB_TOKEN` y `GITLAB_PUSH_TOKEN` |
 
-Cada dirección tiene además un **respaldo programado**: si una plataforma pierde
-un evento o sufre una incidencia, la siguiente ejecución periódica vuelve a
-intentar el empuje. Los dos horarios son independientes y no compiten porque el
-empuje de un SHA que ya existe no cambia la referencia.
+El *pipeline schedule* de GitLab es el **latido de seguridad**: cada 5 minutos
+compara `main` en ambas plataformas. Si GitHub tiene commits que GitLab no
+tiene, los recupera por *fast-forward*, actualiza GitLab y vuelve a empujar a
+GitHub. Si los dos lados ya coinciden, los empujes son un no-op.
 
-- Respaldo GitHub: cláusula `schedule` con `cron: '*/5 * * * *'` en
-  `.github/workflows/mirror.yml`.
-- Respaldo GitLab: *pipeline schedule* id `4601807`, `*/5 * * * *`, rama
-  `main`.
+Se retiró el `schedule` de GitHub porque, en la verificación, GitHub no ejecutó
+las citas cron en la ventana esperada. El latido de GitLab es verificable y
+cubre las dos direcciones por sí solo.
 
-Ambas empujan **el mismo commit** (mismo SHA). Cuando GitLab recibe un commit
-que ya existe en GitHub, el empuje de vuelta no cambia la referencia y no
-dispara una nueva ejecución. Por eso no se produce un bucle infinito.
+Ambas automatizaciones empujan **el mismo commit** (mismo SHA). Cuando GitLab
+recibe un commit que ya existe en GitHub, el empuje de vuelta no cambia la
+referencia y no dispara una nueva ejecución. Además, el empuje interno de
+recuperación usa `-o ci.skip`. Por eso no se produce un bucle infinito.
 
 ```text
   push en GitHub ──► GitHub Actions ──► push a GitLab
@@ -78,7 +80,9 @@ inyecta solo en el paso de empuje y nunca se escribe en el repositorio.
 
 ## 3. Configuración en GitLab
 
-### 3.1 Variable `GITHUB_TOKEN`
+### 3.1 Variables `GITHUB_TOKEN` y `GITLAB_PUSH_TOKEN`
+
+`GITHUB_TOKEN`:
 
 1. Crea un token de GitHub con permiso de escritura sobre el repositorio
    (por ejemplo, un *fine-grained token* con `Contents: Read and write`, o un
@@ -90,19 +94,32 @@ inyecta solo en el paso de empuje y nunca se escribe en el repositorio.
 6. Deja **Protected** desmarcado si `main` no está protegida o si el runner debe
    poder usarla en esa rama.
 
+`GITLAB_PUSH_TOKEN`:
+
+1. Crea un **project access token** en este mismo proyecto de GitLab con rol
+   **Maintainer** y scope **write_repository**.
+2. Añádelo como variable `GITLAB_PUSH_TOKEN`, también **Masked** y **Protected**
+   desmarcado.
+3. Se usa solo para el empuje interno de recuperación cuando GitHub va por
+   delante. Ese empuje lleva `-o ci.skip` para no lanzar otra pipeline.
+
 La job usa:
 
 ```text
 https://BENDER35:${GITHUB_TOKEN}@github.com/BENDER35/mrmomo-recomendados.git
+https://oauth2:${GITLAB_PUSH_TOKEN}@gitlab.com/BENDER_5000/mrmomo-recomendados.git
 ```
 
 ### 3.2 Pipeline
 
 `.gitlab-ci.yml` define una única etapa `mirror`. La job:
 
-- se ejecuta en `main` y en etiquetas;
-- clona con profundidad completa;
-- añade el remoto de GitHub;
+- se ejecuta en `main`, en etiquetas y cada 5 minutos por *schedule*;
+- clona con profundidad completa y trae `main` y las etiquetas de GitHub;
+- si GitHub va por delante, hace *fast-forward* y actualiza GitLab con
+  `-o ci.skip`;
+- si GitLab va por delante, empuja a GitHub;
+- si las dos ramas han divergido, falla con un mensaje claro y no fuerza nada;
 - empuja `HEAD:refs/heads/main` y las etiquetas.
 
 ---

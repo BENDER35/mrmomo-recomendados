@@ -40,8 +40,8 @@ Se creará `recomendados_mrmomo.csv` en esa carpeta.
 ### Linux (x64)
 
 ```bash
-unzip mrmomo-recomendados-1.0.0.zip
-cd mrmomo-recomendados-1.0.0/linux-x64
+unzip mrmomo-recomendados-1.0.1.zip
+cd mrmomo-recomendados-1.0.1/linux-x64
 chmod +x MrmomoRecomendados
 ./MrmomoRecomendados
 ```
@@ -205,7 +205,7 @@ dotnet publish src/MrmomoRecomendados/MrmomoRecomendados.csproj \
   -p:PublishSingleFile=true -o dist/win-x64
 
 # ZIP de release con binarios, documentación y sumas SHA-256
-./scripts/build-release.sh 1.0.0
+./scripts/build-release.sh 1.0.1
 ```
 
 Los dos ejecutables se han probado con el mismo catálogo real y generan un CSV
@@ -236,11 +236,12 @@ Detalle completo: [`docs/VERIFICACION.md`](docs/VERIFICACION.md).
 El espejo es automático y bidireccional:
 
 - Un *push* a `main` en GitHub lanza `.github/workflows/mirror.yml`, que empuja
-  el mismo commit a GitLab. Además hay una ejecución programada cada 5 minutos
-  como respaldo.
+  el mismo commit a GitLab.
 - Un *push* a `main` en GitLab lanza `.gitlab-ci.yml`, que empuja el mismo
-  commit a GitHub. También hay un *pipeline schedule* cada 5 minutos como
-  respaldo.
+  commit a GitHub.
+- El *pipeline schedule* de GitLab (cada 5 minutos) actúa como latido de
+  seguridad: compara ambas plataformas y recupera por *fast-forward* cualquier
+  commit que solo esté en GitHub.
 - Al viajar el mismo SHA en ambos sentidos, el segundo empuje no cambia la
   referencia y no se produce un bucle.
 
@@ -266,9 +267,11 @@ Los detalles de configuración y verificación están en
 
 ## Guía didáctica
 
+Versión web: <https://bender35.github.io/mrmomo-recomendados/>
+
 - [Guía didáctica en español](docs/guia-didactica.es.md)
 - [Didactic guide in English](docs/didactic-guide.en.md)
-- [Guía didáutica n'Asturianu](docs/guia-didactica.ast.md)
+- [Guía didáctica n'Asturianu](docs/guia-didactica.ast.md)
 
 ---
 

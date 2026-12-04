@@ -1,7 +1,7 @@
 stages:
   - mirror
 
-mirror-to-github:
+mirror-sync:
   stage: mirror
   image: alpine:3.20
   resource_group: mirror
@@ -17,19 +17,35 @@ mirror-to-github:
   script:
     - |
       set -eu
-      if [ -z "${GITHUB_TOKEN:-}" ]; then
-        echo "ERROR: falta la variable CI/CD GITHUB_TOKEN."
-        exit 1
-      fi
+      : "${GITHUB_TOKEN:?Falta la variable CI/CD GITHUB_TOKEN}"
+      : "${GITLAB_PUSH_TOKEN:?Falta la variable CI/CD GITLAB_PUSH_TOKEN}"
+
+      GITHUB_URL="https://BENDER35:${GITHUB_TOKEN}@github.com/BENDER35/mrmomo-recomendados.git"
+      GITLAB_URL="https://oauth2:${GITLAB_PUSH_TOKEN}@gitlab.com/BENDER_5000/mrmomo-recomendados.git"
 
       git config user.name "GitLab Mirror"
       git config user.email "mirror@gitlab.com"
-      git fetch --tags origin
-      git remote add github \
-        "https://BENDER35:${GITHUB_TOKEN}@github.com/BENDER35/mrmomo-recomendados.git"
+      git remote add github "$GITHUB_URL"
+
+      # Referencia de GitHub para comparar y, si hace falta, recuperar commits.
+      git fetch --tags github '+refs/heads/main:refs/remotes/github/main'
 
       if [ "${CI_COMMIT_BRANCH:-}" = "main" ]; then
-        git push github "HEAD:refs/heads/main"
+        if git merge-base --is-ancestor HEAD github/main; then
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse github/main)" ]; then
+            echo "GitHub esta por delante: actualizando GitLab por fast-forward."
+            git merge --ff-only github/main
+            # ci.skip evita que este empuje interno lance otra pipeline.
+            git push "$GITLAB_URL" HEAD:refs/heads/main -o ci.skip
+          fi
+        elif ! git merge-base --is-ancestor github/main HEAD; then
+          echo "ERROR: main ha divergido entre GitHub y GitLab. Revisar manualmente."
+          exit 1
+        fi
+
+        # Empuje normal GitLab -> GitHub. Si ya estaba sincronizado es un no-op.
+        git push "$GITHUB_URL" HEAD:refs/heads/main
       fi
 
-      git push github --tags
+      # Las etiquetas viajan en ambos sentidos.
+      git push "$GITHUB_URL" --tags
