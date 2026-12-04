@@ -1,0 +1,22 @@
+# Binarios y artefactos
+bin/
+obj/
+dist/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+
+# Resultados locales
+recomendados_mrmomo.csv
+recomendados.csv
+recomendados_*.csv
+
+# Excepción: el CSV de ejemplo forma parte de la documentación
+!docs/ejemplo-recomendados.csv
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

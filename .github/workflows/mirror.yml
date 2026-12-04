@@ -1,0 +1,49 @@
+name: Mirror to GitLab
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-to-gitlab
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Push to GitLab
+    runs-on: ubuntu-latest
+    if: github.repository == 'BENDER35/mrmomo-recomendados'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push commit and tags to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${GITLAB_TOKEN:-}" ]; then
+            echo "::error::Falta el secreto GITLAB_TOKEN en GitHub Actions."
+            exit 1
+          fi
+
+          git remote add gitlab \
+            "https://oauth2:${GITLAB_TOKEN}@gitlab.com/BENDER_5000/mrmomo-recomendados.git"
+
+          if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
+            git push gitlab "HEAD:refs/heads/main"
+          fi
+
+          # Replica también las etiquetas, sin fallar si ya existen.
+          git push gitlab --tags
