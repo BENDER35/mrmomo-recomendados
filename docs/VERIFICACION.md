@@ -100,7 +100,8 @@ d8d39ddc59a88c7be907aabfb2fad0db
 
 ## 5. Integración continua
 
-Workflow `CI` de GitHub Actions, ejecución **47241188661**:
+Workflow `CI` de GitHub Actions. Entre otras ejecuciones, la **47242809407**
+(commit `30ddf01`) pasó en las dos plataformas:
 
 | Job | Resultado |
 | --- | --- |
@@ -137,15 +138,17 @@ Commit inicial `3ff63a5` presente en las dos plataformas.
 
 ### 6.4 GitHub → GitLab
 
-- Commit inicial `3ff63a5` empujado desde GitHub.
-- Workflow `Mirror to GitLab`: ejecución **47241486691**, correcta.
-- GitLab `main` actualizado al mismo SHA `3ff63a5`.
+- Commit `30ddf01` empujado desde GitHub.
+- Workflow `Mirror to GitLab`: ejecución automática por evento `push`
+  **47242809342**, correcta.
+- GitLab `main` actualizado al mismo SHA `30ddf01`.
+- Pipeline de GitLab asociada: **3151418528**, correcta.
 
 Durante la ventana de verificación, GitHub Actions declaró una incidencia
-parcial (`Partially Degraded Service`) y no generó ejecuciones automáticas por
-`push`. Para no depender de ese evento se añadió el respaldo programado descrito
-en 6.6. El empuje manual permitió comprobar que la configuración, el token y el
-comando de espejo funcionan.
+parcial (`Partially Degraded Service`) y retrasó algunos eventos. Por eso se
+añadió el respaldo programado descrito en 6.6. Una vez que GitHub procesó la
+cola, el `push` de `30ddf01` disparó el workflow sin intervención manual y el
+espejo quedó sincronizado.
 
 ### 6.5 Comprobación final
 
