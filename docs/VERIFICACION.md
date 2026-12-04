@@ -100,8 +100,8 @@ d8d39ddc59a88c7be907aabfb2fad0db
 
 ## 5. Integración continua
 
-Workflow `CI` de GitHub Actions. Entre otras ejecuciones, la **47242809407**
-(commit `30ddf01`) pasó en las dos plataformas:
+Workflow `CI` de GitHub Actions. La ejecución **47243276001** (commit `28a37a8`,
+disparada automáticamente por un `push`) pasó en las dos plataformas:
 
 | Job | Resultado |
 | --- | --- |
@@ -189,7 +189,47 @@ glab api projects/89848641/repository/commits/main \
 
 ---
 
-## 8. Limitaciones conocidas
+## 8. Artefacto de release
+
+El ZIP se genera con `scripts/build-release.sh 1.0.0` y contiene:
+
+```text
+mrmomo-recomendados-1.0.0/
+├── windows-x64/
+│   ├── MrmomoRecomendados.exe
+│   └── run-windows.bat
+├── linux-x64/
+│   ├── MrmomoRecomendados
+│   └── run-linux.sh
+├── docs/
+│   ├── MIRROR.md
+│   ├── VERIFICACION.md
+│   ├── ejemplo-recomendados.csv
+│   ├── didactic-guide.en.md
+│   ├── guia-didactica.es.md
+│   └── guia-didactica.ast.md
+├── README.md
+├── README.en.md
+├── README.ast.md
+├── CHANGELOG.md
+├── LICENSE
+├── ejemplo-recomendados.csv
+└── SHA256SUMS.txt
+```
+
+Comprobación tras extraer:
+
+```bash
+cd mrmomo-recomendados-1.0.0
+sha256sum -c SHA256SUMS.txt
+```
+
+El hash del propio ZIP se publica junto al archivo en la release de GitHub, como
+`mrmomo-recomendados-1.0.0.zip.sha256`.
+
+---
+
+## 9. Limitaciones conocidas
 
 - La estructura HTML de la web puede cambiar; el parser lanza un error claro y
   se puede diagnosticar con `--verbose`.
