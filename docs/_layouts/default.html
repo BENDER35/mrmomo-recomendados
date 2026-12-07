@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | default: site.title }}</title>
   <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/assets/favicon.png' | relative_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/social-card.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | default: site.title }}">
+  <meta name="twitter:description" content="{{ site.description }}">
+  <meta name="twitter:image" content="{{ '/assets/social-card.png' | absolute_url }}">
   <style>
     :root {
       color-scheme: light dark;
@@ -49,10 +61,18 @@
       align-items: center;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
       font-weight: 700;
       color: var(--fg);
       text-decoration: none;
       margin-right: auto;
+    }
+    .brand img {
+      height: 38px;
+      width: auto;
+      filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.25));
     }
     nav a {
       color: var(--muted);
@@ -131,7 +151,10 @@
 <body>
   <header>
     <div class="bar">
-      <a class="brand" href="{{ '/index.html' | relative_url }}">Mr. Momo · Guías</a>
+      <a class="brand" href="{{ '/index.html' | relative_url }}">
+        <img src="{{ '/assets/momo-monster.png' | relative_url }}" alt="">
+        <span>Mr. Momo · Guías</span>
+      </a>
       <nav aria-label="Idiomas">
         <a href="{{ '/guia-es.html' | relative_url }}" {% if page.lang == 'es' %}aria-current="page"{% endif %}>Español</a>
         <a href="{{ '/guia-en.html' | relative_url }}" {% if page.lang == 'en' %}aria-current="page"{% endif %}>English</a>
