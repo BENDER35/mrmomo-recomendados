@@ -39,8 +39,8 @@ MrmomoRecomendados.exe
 ### Linux (x64)
 
 ```bash
-unzip mrmomo-recomendados-1.0.1.zip
-cd mrmomo-recomendados-1.0.1/linux-x64
+unzip mrmomo-recomendados-1.0.2.zip
+cd mrmomo-recomendados-1.0.2/linux-x64
 chmod +x MrmomoRecomendados
 ./MrmomoRecomendados
 ```
@@ -178,7 +178,7 @@ library.
 │   └── Book.cs                      Data model
 ├── tests/MrmomoRecomendados.Tests/  xUnit tests (26 tests)
 ├── docs/                            Didactic guides and sample CSV
-├── scripts/build-release.sh         Builds the release ZIP
+├── scripts/build-release.sh         Builds the release ZIP, .deb and .exe
 ├── .github/workflows/ci.yml         Ubuntu + Windows CI
 ├── .github/workflows/mirror.yml     GitHub → GitLab mirror
 └── .gitlab-ci.yml                   GitLab → GitHub mirror
@@ -203,7 +203,7 @@ dotnet publish src/MrmomoRecomendados/MrmomoRecomendados.csproj \
   -p:PublishSingleFile=true -o dist/win-x64
 
 # Release ZIP with binaries, docs and SHA-256 checksums
-./scripts/build-release.sh 1.0.1
+./scripts/build-release.sh 1.0.2
 ```
 
 Both executables have been tested against the same live catalogue and produce

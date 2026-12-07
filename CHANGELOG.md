@@ -2,6 +2,20 @@
 
 Todas las versiones relevantes de este proyecto.
 
+## [1.0.2] — 2026-12-07
+
+### Añadido
+
+- Logotipo de Mr. Momo, favicon y tarjeta social en la web de guías.
+- Artefactos de release en tres formatos: ZIP con binarios y documentación,
+  paquete `.deb` para Debian/Ubuntu y `.exe` autocontenido para Windows x64.
+- Archivo `SHA256SUMS` con las sumas de los tres artefactos publicados.
+
+### Cambiado
+
+- La versión mostrada por `--version` ahora coincide con la versión del
+  proyecto.
+
 ## [1.0.1] — 2026-12-04
 
 ### Añadido

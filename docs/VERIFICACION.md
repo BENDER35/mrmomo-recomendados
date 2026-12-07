@@ -1,9 +1,10 @@
 # Verificación de funcionamiento y del espejo
 
-Fecha de la verificación: **2026-12-04**.
+Fecha de la verificación: **2026-12-04** (versión 1.0.1) y **2026-12-07**
+(versión 1.0.2).
 
-Este documento recoge las pruebas realizadas antes de publicar la versión
-`1.0.1`. No contiene tokens ni credenciales.
+Este documento recoge las pruebas realizadas antes de publicar las versiones
+`1.0.1` y `1.0.2`. No contiene tokens ni credenciales.
 
 ---
 
@@ -273,3 +274,31 @@ El hash del propio ZIP se publica junto al archivo en la release de GitHub, como
   wikis ni releases.
 - Los tokens del espejo caducan según la política de cada plataforma; consulta
   [`MIRROR.md`](MIRROR.md).
+
+---
+
+## 10. Versión 1.0.2 (2026-12-07)
+
+La release incorpora el logotipo de Mr. Momo en la web y publica tres
+artefactos:
+
+- `mrmomo-recomendados-1.0.2.zip`: binarios Linux y Windows, documentación,
+  CSV de ejemplo y sumas internas.
+- `mrmomo-recomendados_1.0.2_amd64.deb`: paquete Debian/Ubuntu con el binario
+  Linux en `/usr/bin/mrmomo-recomendados`.
+- `mrmomo-recomendados-1.0.2-windows-x64.exe`: ejecutable autocontenido de
+  Windows x64.
+- `SHA256SUMS`: sumas SHA-256 de los tres artefactos anteriores.
+
+Comprobaciones:
+
+```text
+$ ./scripts/build-release.sh 1.0.2
+Correctas! - Con error: 0, Superado: 26, Omitido: 0, Total: 26
+MrmomoRecomendados 1.0.2
+```
+
+- El `.deb` se extrae con `dpkg-deb -x` y el binario responde `1.0.2`.
+- El `.exe` se ejecuta con Wine y responde `1.0.2`.
+- `sha256sum -c SHA256SUMS` valida los tres artefactos descargados.
+- CI de GitHub Actions correcta en Ubuntu y Windows.

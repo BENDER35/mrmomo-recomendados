@@ -40,8 +40,8 @@ Crearáse `recomendados_mrmomo.csv` nesa carpeta.
 ### Linux (x64)
 
 ```bash
-unzip mrmomo-recomendados-1.0.1.zip
-cd mrmomo-recomendados-1.0.1/linux-x64
+unzip mrmomo-recomendados-1.0.2.zip
+cd mrmomo-recomendados-1.0.2/linux-x64
 chmod +x MrmomoRecomendados
 ./MrmomoRecomendados
 ```
@@ -180,7 +180,7 @@ estándar de .NET.
 │   └── Book.cs                      Modelu de datos
 ├── tests/MrmomoRecomendados.Tests/  Pruebes xUnit (26 pruebes)
 ├── docs/                            Guíes didáutiques y CSV d'exemplu
-├── scripts/build-release.sh         Xenera'l ZIP de release
+├── scripts/build-release.sh         Xenera ZIP, .deb y .exe de release
 ├── .github/workflows/ci.yml         CI n'Ubuntu y Windows
 ├── .github/workflows/mirror.yml     Espeyu GitHub → GitLab
 └── .gitlab-ci.yml                   Espeyu GitLab → GitHub
@@ -205,7 +205,7 @@ dotnet publish src/MrmomoRecomendados/MrmomoRecomendados.csproj \
   -p:PublishSingleFile=true -o dist/win-x64
 
 # ZIP de release con binarios, documentación y sumes SHA-256
-./scripts/build-release.sh 1.0.1
+./scripts/build-release.sh 1.0.2
 ```
 
 Los dos executables probáronse col mesmu catálogu real y xeneren un CSV

@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>MrmomoRecomendados</RootNamespace>
     <AssemblyName>MrmomoRecomendados</AssemblyName>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Authors>BENDER35</Authors>
     <Description>Extrae los libros recomendados por tipo de la web de Mr. Momo y los guarda en CSV.</Description>
     <RepositoryUrl>https://github.com/BENDER35/mrmomo-recomendados</RepositoryUrl>
