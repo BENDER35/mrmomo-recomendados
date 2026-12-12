@@ -324,3 +324,20 @@ $env:GH_TOKEN = "tu-token-de-github"
 ```
 
 Los repositorios de destino ya vienen configurados en `mirror.json`; también puedes indicarlos con `--repo=owner/name.git`.
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`src/MrmomoRecomendados/MrmomoRecomendados.csproj`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/mrmomo-recomendados.cmd` / `windows/mrmomo-recomendados.ps1`, o el proyecto .NET: `src/MrmomoRecomendados/MrmomoRecomendados.csproj`, `tests/MrmomoRecomendados.Tests/MrmomoRecomendados.Tests.csproj` | `powershell -ExecutionPolicy Bypass -File windows\mrmomo-recomendados.ps1 --list` · `windows\mrmomo-recomendados.cmd` |
+| Android (APK) | `android/mrmomo-recomendados.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/mrmomo-recomendados.sh` | `bash termux/mrmomo-recomendados.sh --install` · `bash termux/mrmomo-recomendados.sh --list` · `bash termux/mrmomo-recomendados.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/mrmomo-recomendados · GitLab: https://gitlab.com/BENDER_5000/mrmomo-recomendados
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
